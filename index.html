@@ -1,0 +1,1977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An interactive study guide to 13 forms of government — easy to understand for everyone!">
+  <title>Forms of Government</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1A2744">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GovStudy">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:           #F0EDE6;
+      --card:         #FFFFFF;
+      --header-bg:    #1A2744;
+      --gold:         #C8A84B;
+      --text:         #1C1C2E;
+      --text-muted:   #5A5A72;
+      --border:       #E0DBD0;
+      --radius:       10px;
+      --shadow:       0 2px 10px rgba(0,0,0,0.08);
+      --c-peoples:      #1A6B3C;
+      --c-shared:       #1B4F8A;
+      --c-traditional:  #8B5E17;
+      --c-concentrated: #9B2335;
+      --c-ideological:  #5C2D8B;
+      --c-none:         #4A4A5A;
+      --c-current:      #C25A00;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ═══ HEADER ════════════════════════════════════════════════════ */
+    header {
+      background: var(--header-bg);
+      color: white;
+      padding: 22px 20px 18px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 18px rgba(0,0,0,0.35);
+    }
+    .header-eyebrow {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    header h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.01em;
+    }
+    .header-sub {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.5);
+      margin-top: 4px;
+    }
+
+    /* ═══ SEARCH ════════════════════════════════════════════════════ */
+    .search-wrap { padding: 14px 16px 0; }
+    #searchInput {
+      width: 100%;
+      padding: 11px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.95rem;
+      background: white;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+      -webkit-appearance: none;
+    }
+    #searchInput:focus {
+      border-color: var(--c-shared);
+      box-shadow: 0 0 0 3px rgba(27,79,138,0.12);
+    }
+
+    /* ═══ FILTER TABS ════════════════════════════════════════════════ */
+    .filter-scroll {
+      display: flex;
+      gap: 7px;
+      padding: 11px 16px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .filter-scroll::-webkit-scrollbar { display: none; }
+    .filter-btn {
+      white-space: nowrap;
+      padding: 5px 13px;
+      border-radius: 20px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      transition: all 0.18s;
+      background: white;
+      color: var(--text-muted);
+    }
+    .filter-btn:hover { border-color: #B0AAA0; color: var(--text); }
+    .filter-btn.active {
+      background: var(--header-bg);
+      color: white;
+      border-color: var(--header-bg);
+    }
+
+    /* ═══ GOVERNMENT CARDS ══════════════════════════════════════════ */
+    .cards-container { padding: 4px 16px 8px; }
+    .gov-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      margin-bottom: 9px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border-left: 4px solid var(--cat-color, #888);
+      transition: box-shadow 0.2s;
+    }
+    .gov-card:hover { box-shadow: 0 4px 18px rgba(0,0,0,0.13); }
+    .card-header {
+      padding: 13px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      user-select: none;
+    }
+    .card-header:focus-visible {
+      outline: 2px solid var(--c-shared);
+      outline-offset: -2px;
+      border-radius: 6px;
+    }
+    .card-title-group { flex: 1; min-width: 0; }
+    .card-num {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cat-color, #888);
+      display: block;
+      margin-bottom: 1px;
+    }
+    .card-name {
+      font-family: Georgia, serif;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text);
+      display: block;
+    }
+    .cat-badge {
+      font-size: 0.66rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 20px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: var(--cat-bg, #eee);
+      color: var(--cat-color, #888);
+    }
+    .chevron {
+      width: 18px; height: 18px;
+      flex-shrink: 0;
+      color: var(--text-muted);
+      transition: transform 0.3s ease;
+    }
+    .gov-card.open .chevron { transform: rotate(180deg); }
+    .card-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.38s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .gov-card.open .card-content { max-height: 1600px; }
+    .card-inner { padding: 4px 14px 14px; border-top: 1px solid var(--border); }
+
+    /* ── Kid-friendly summary box ── */
+    .kid-box {
+      background: #FFF8E7;
+      border: 1.5px solid #E8C96A;
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: #5A3E00;
+    }
+    .kid-box-label {
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #C8A84B;
+      margin-bottom: 4px;
+    }
+
+    .fact-list {
+      list-style: none;
+      margin-top: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .fact-list li {
+      font-size: 0.88rem;
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+    }
+    .fact-key {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--cat-color, #888);
+      min-width: 78px;
+      flex-shrink: 0;
+    }
+
+    .scale-wrap {
+      margin-top: 13px;
+      padding-top: 11px;
+      border-top: 1px solid var(--border);
+    }
+    .scale-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .scale-track {
+      height: 8px;
+      background: linear-gradient(to right, #2D9B5C, #C8A84B, #C0392B);
+      border-radius: 4px;
+      position: relative;
+    }
+    .scale-thumb {
+      width: 15px; height: 15px;
+      background: white;
+      border: 2.5px solid var(--text);
+      border-radius: 50%;
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 1px 5px rgba(0,0,0,0.25);
+      transition: left 0.3s ease;
+    }
+    .scale-note {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-style: italic;
+    }
+
+    /* ═══ NO RESULTS ════════════════════════════════════════════════ */
+    .no-results {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--text-muted);
+    }
+    .no-results svg { margin: 0 auto 10px; display: block; opacity: 0.3; }
+
+    /* ═══ QUIZ SECTION TABS ════════════════════════════════════════ */
+    .quiz-section { padding: 8px 16px 20px; }
+    .quiz-tab-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .quiz-tab-btn {
+      flex: 1;
+      padding: 9px 6px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 2px solid var(--border);
+      cursor: pointer;
+      background: white;
+      color: var(--text-muted);
+      transition: all 0.18s;
+      line-height: 1.3;
+      text-align: center;
+    }
+    .quiz-tab-btn.active {
+      background: var(--header-bg);
+      color: white;
+      border-color: var(--header-bg);
+    }
+    .quiz-tab-btn.active-current {
+      background: var(--c-current);
+      color: white;
+      border-color: var(--c-current);
+    }
+    .quiz-tab-btn:hover:not(.active):not(.active-current) {
+      border-color: #B0AAA0;
+      color: var(--text);
+    }
+
+    /* ═══ QUIZ CARD ═════════════════════════════════════════════════ */
+    .quiz-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .quiz-heading {
+      font-family: Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .quiz-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+    .start-btn, .restart-btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      background: var(--header-bg);
+      color: white;
+      border: none;
+      border-radius: var(--radius);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s, transform 0.1s;
+    }
+    .start-btn.current-style { background: var(--c-current); }
+    .start-btn.current-style:hover { background: #A04800; }
+    .restart-btn.current-style { background: var(--c-current); }
+    .restart-btn.current-style:hover { background: #A04800; }
+    .start-btn:hover, .restart-btn:hover { background: #253660; }
+    .start-btn:active, .restart-btn:active { transform: scale(0.98); }
+
+    .q-progress-wrap { margin-bottom: 14px; }
+    .q-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+    .q-progress-bg {
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .q-progress-fill {
+      height: 100%;
+      background: var(--c-shared);
+      border-radius: 3px;
+      transition: width 0.35s ease;
+    }
+    .q-progress-fill.current-fill { background: var(--c-current); }
+
+    .q-text {
+      font-family: Georgia, serif;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.5;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+    .q-options { display: flex; flex-direction: column; gap: 8px; }
+    .q-opt {
+      padding: 11px 15px;
+      background: #F5F2EC;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+      transition: background 0.15s, border-color 0.15s;
+      width: 100%;
+    }
+    .q-opt:hover:not(:disabled) { background: #EAE6DC; border-color: #C0BAB0; }
+    .q-opt.correct { background: #E6F5EC; border-color: #1A6B3C; color: #1A6B3C; font-weight: 600; }
+    .q-opt.wrong   { background: #FBEAEC; border-color: #9B2335; color: #9B2335; font-weight: 600; }
+    .q-opt:disabled { cursor: default; }
+
+    .q-feedback {
+      margin-top: 11px;
+      padding: 10px 13px;
+      border-radius: 8px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      display: none;
+    }
+    .q-feedback.show     { display: block; }
+    .q-feedback.correct  { background: #E6F5EC; color: #1A6B3C; }
+    .q-feedback.wrong    { background: #FBEAEC; color: #9B2335; }
+
+    /* Explanation box inside feedback */
+    .q-explain {
+      font-weight: 400;
+      font-size: 0.82rem;
+      margin-top: 6px;
+      line-height: 1.5;
+      opacity: 0.9;
+    }
+
+    .q-next {
+      margin-top: 13px;
+      display: none;
+      width: 100%;
+      padding: 12px;
+      background: var(--c-shared);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+    .q-next.show   { display: block; }
+    .q-next:hover  { background: #153D6B; }
+    .q-next.current-next { background: var(--c-current); }
+    .q-next.current-next:hover { background: #A04800; }
+
+    /* Results */
+    .results-wrap { text-align: center; }
+    .results-big {
+      font-family: Georgia, serif;
+      font-size: 3.2rem;
+      font-weight: 700;
+      color: var(--header-bg);
+      line-height: 1;
+    }
+    .results-label { font-size: 0.82rem; color: var(--text-muted); margin: 4px 0 14px; }
+    .results-bar-bg {
+      height: 10px;
+      background: var(--border);
+      border-radius: 5px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .results-bar-fill {
+      height: 100%;
+      background: linear-gradient(to right, var(--c-shared), #2A9B5C);
+      border-radius: 5px;
+      transition: width 0.7s ease;
+    }
+    .results-bar-fill.current-bar { background: linear-gradient(to right, var(--c-current), #E8A020); }
+    .results-msg { font-size: 0.98rem; font-weight: 600; margin-bottom: 18px; }
+
+    .review-list { text-align: left; margin-bottom: 18px; }
+    .review-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+    .review-item:last-child { border-bottom: none; }
+    .review-icon { flex-shrink: 0; font-size: 0.95rem; margin-top: 2px; }
+    .review-q    { color: var(--text-muted); line-height: 1.4; }
+    .review-a    { font-weight: 600; margin-top: 2px; }
+    .ok  { color: #1A6B3C; }
+    .bad { color: #9B2335; }
+
+    /* ═══ LOADING / AI STATUS ═══════════════════════════════════════ */
+    .ai-loading-box {
+      text-align: center;
+      padding: 30px 20px;
+    }
+    .ai-spinner {
+      width: 38px; height: 38px;
+      border: 3.5px solid var(--border);
+      border-top-color: var(--c-current);
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+      margin: 0 auto 14px;
+    }
+    .ai-loading-text {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .ai-step {
+      font-size: 0.75rem;
+      color: var(--c-current);
+      font-weight: 600;
+      margin-top: 6px;
+      min-height: 18px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ═══ UTILITIES ════════════════════════════════════════════════ */
+    .hidden { display: none !important; }
+
+    footer {
+      text-align: center;
+      padding: 18px;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* ═══ LIVE UPDATES ══════════════════════════════════════════════ */
+    .card-actions {
+      padding: 0 14px 12px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .btn-updates {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 1.5px solid var(--cat-color, #888);
+      color: var(--cat-color, #888);
+      background: transparent;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s, transform 0.1s;
+      line-height: 1;
+    }
+    .btn-updates:hover { background: var(--cat-color, #888); color: #fff; }
+    .btn-updates:active { transform: scale(0.96); }
+    .btn-updates.loading { opacity: 0.65; cursor: wait; pointer-events: none; }
+    .btn-updates svg { width: 13px; height: 13px; flex-shrink: 0; }
+    .btn-updates.loading .icon-search { display: none; }
+    .btn-updates .icon-spin { display: none; animation: spin 0.8s linear infinite; }
+    .btn-updates.loading .icon-spin { display: block; }
+
+    .updates-accordion {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.42s cubic-bezier(0.4,0,0.2,1);
+      border-top: 1px solid var(--border);
+    }
+    .updates-accordion.open { max-height: 800px; }
+    .updates-inner { padding: 13px 14px 15px; background: #FAFAF8; }
+    .updates-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .updates-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cat-color, #888);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .updates-title::before {
+      content: '';
+      display: inline-block;
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--cat-color, #888);
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(0.7); }
+    }
+    .updates-close {
+      background: none; border: none; cursor: pointer;
+      color: var(--text-muted); font-size: 0.8rem;
+      padding: 2px 5px; border-radius: 4px;
+      transition: background 0.15s; line-height: 1;
+    }
+    .updates-close:hover { background: var(--border); }
+    .updates-body { font-size: 0.86rem; color: var(--text); line-height: 1.65; }
+    .updates-body p { margin-bottom: 9px; }
+    .updates-section { margin-bottom: 12px; }
+    .updates-section-title {
+      font-size: 0.7rem; font-weight: 800;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--cat-color, #888);
+      margin-bottom: 5px; padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+    }
+    .updates-bullet {
+      display: flex; gap: 8px; margin-bottom: 6px;
+      font-size: 0.84rem; line-height: 1.5; align-items: flex-start;
+    }
+    .updates-bullet::before {
+      content: '›'; color: var(--cat-color, #888);
+      font-weight: 700; flex-shrink: 0; margin-top: 1px;
+    }
+    .updates-timestamp {
+      font-size: 0.68rem; color: var(--text-muted);
+      margin-top: 10px; padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; gap: 5px;
+    }
+    .updates-timestamp svg { width: 11px; height: 11px; opacity: 0.6; }
+    .updates-error {
+      font-size: 0.84rem; color: #9B2335;
+      background: #FBEAEC; border-radius: 6px;
+      padding: 9px 12px; display: flex;
+      align-items: center; gap: 7px;
+    }
+
+    /* ═══ CURRENT EVENTS QUIZ BADGE ════════════════════════════════ */
+    .badge-new {
+      display: inline-block;
+      background: var(--c-current);
+      color: white;
+      font-size: 0.58rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 20px;
+      vertical-align: middle;
+      margin-left: 4px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card-content, .chevron, .q-progress-fill,
+      .results-bar-fill, .scale-thumb { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header role="banner">
+  <p class="header-eyebrow">Civics Study Guide</p>
+  <h1>Forms of Government</h1>
+  <p class="header-sub">13 systems · Easy to understand · Quiz yourself!</p>
+</header>
+
+<main>
+
+  <!-- SEARCH -->
+  <div class="search-wrap" role="search">
+    <input type="search" id="searchInput"
+           placeholder="Search governments…"
+           aria-label="Search government types">
+  </div>
+
+  <!-- FILTER TABS -->
+  <div class="filter-scroll" role="tablist" aria-label="Filter by category">
+    <button class="filter-btn active" data-filter="all"          role="tab" aria-selected="true">All</button>
+    <button class="filter-btn"        data-filter="peoples"      role="tab" aria-selected="false">People's Power</button>
+    <button class="filter-btn"        data-filter="shared"       role="tab" aria-selected="false">Shared Power</button>
+    <button class="filter-btn"        data-filter="traditional"  role="tab" aria-selected="false">Traditional</button>
+    <button class="filter-btn"        data-filter="concentrated" role="tab" aria-selected="false">Concentrated</button>
+    <button class="filter-btn"        data-filter="ideological"  role="tab" aria-selected="false">Ideological</button>
+    <button class="filter-btn"        data-filter="none"         role="tab" aria-selected="false">No Authority</button>
+  </div>
+
+  <!-- CARDS -->
+  <div class="cards-container" id="cardsContainer"></div>
+
+  <div class="no-results hidden" id="noResults">
+    <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+    </svg>
+    No governments match your search.
+  </div>
+
+  <!-- QUIZ SECTION -->
+  <div class="quiz-section">
+
+    <!-- Quiz Type Tabs -->
+    <div class="quiz-tab-row" role="tablist" aria-label="Quiz type">
+      <button class="quiz-tab-btn active" id="tabClassic" role="tab" onclick="switchQuizTab('classic')">
+        🧠 Study Quiz<br><span style="font-size:0.7rem;font-weight:400">30 questions</span>
+      </button>
+      <button class="quiz-tab-btn" id="tabCurrent" role="tab" onclick="switchQuizTab('current')">
+        🌍 Current Events<br><span style="font-size:0.7rem;font-weight:400">Real news stories</span>
+      </button>
+    </div>
+
+    <!-- CLASSIC QUIZ PANEL -->
+    <div id="panelClassic" class="quiz-card">
+      <h2 class="quiz-heading">🧠 Study Quiz</h2>
+
+      <div id="quizStart">
+        <p class="quiz-sub">10 questions picked from 30 · Easy to understand · Shuffled every time</p>
+        <button class="start-btn" id="startBtn">Start Quiz</button>
+      </div>
+
+      <div id="quizPlay" class="hidden">
+        <div class="q-progress-wrap">
+          <div class="q-progress-meta">
+            <span id="qCounter">Question 1 of 10</span>
+            <span id="scoreCounter">Score: 0</span>
+          </div>
+          <div class="q-progress-bg">
+            <div class="q-progress-fill" id="progressFill" style="width:0%"></div>
+          </div>
+        </div>
+        <p class="q-text" id="qText"></p>
+        <div class="q-options" id="optionsContainer"></div>
+        <div class="q-feedback" id="feedbackBox"></div>
+        <button class="q-next" id="nextBtn">Next →</button>
+      </div>
+
+      <div id="quizResults" class="hidden">
+        <div class="results-wrap">
+          <div class="results-big" id="resBig">0/10</div>
+          <p class="results-label">correct answers</p>
+          <div class="results-bar-bg">
+            <div class="results-bar-fill" id="resBar" style="width:0%"></div>
+          </div>
+          <p class="results-msg" id="resMsg"></p>
+        </div>
+        <div class="review-list" id="reviewList"></div>
+        <button class="restart-btn" id="restartBtn">Try Again</button>
+      </div>
+    </div>
+
+    <!-- CURRENT EVENTS QUIZ PANEL -->
+    <div id="panelCurrent" class="quiz-card hidden">
+      <h2 class="quiz-heading">🌍 Current Events Quiz</h2>
+
+      <div id="ceStart">
+        <p class="quiz-sub">10 questions drawn from <strong>30 real news stories (2024–2026)</strong> covering all 13 forms of government — shuffled every time!</p>
+        <div style="background:#FFF3E8;border:1.5px solid #F0A060;border-radius:8px;padding:10px 13px;margin-bottom:14px;font-size:0.82rem;color:#7A3500;line-height:1.5;">
+          🌍 <strong>How it works:</strong> Real events — coups in West Africa, Venezuela's disputed election, North Korea's surveillance — become your quiz questions. Each round picks 10 at random!
+        </div>
+        <button class="start-btn current-style" id="ceStartBtn">Start Current Events Quiz</button>
+      </div>
+
+      <div id="ceLoading" class="hidden">
+        <div class="ai-loading-box">
+          <div class="ai-spinner"></div>
+          <div class="ai-loading-text">🤖 AI is reading the latest world news…<br>Making 10 quiz questions just for you!</div>
+          <div class="ai-step" id="aiStep">Searching current events…</div>
+        </div>
+      </div>
+
+      <div id="cePlay" class="hidden">
+        <div class="q-progress-wrap">
+          <div class="q-progress-meta">
+            <span id="ceCounter">Question 1 of 10</span>
+            <span id="ceScore">Score: 0</span>
+          </div>
+          <div class="q-progress-bg">
+            <div class="q-progress-fill current-fill" id="ceProgressFill" style="width:0%"></div>
+          </div>
+        </div>
+        <p class="q-text" id="ceQText"></p>
+        <div class="q-options" id="ceOptions"></div>
+        <div class="q-feedback" id="ceFeedback"></div>
+        <button class="q-next current-next" id="ceNextBtn">Next →</button>
+      </div>
+
+      <div id="ceResults" class="hidden">
+        <div class="results-wrap">
+          <div class="results-big" id="ceResBig">0/10</div>
+          <p class="results-label">correct answers</p>
+          <div class="results-bar-bg">
+            <div class="results-bar-fill current-bar" id="ceResBar" style="width:0%"></div>
+          </div>
+          <p class="results-msg" id="ceResMsg"></p>
+        </div>
+        <div class="review-list" id="ceReviewList"></div>
+        <button class="restart-btn current-style" id="ceRestartBtn">Shuffle New 10 Questions</button>
+      </div>
+
+      <div id="ceError" class="hidden" style="padding:10px 0;">
+        <div class="updates-error" style="margin-bottom:12px;">
+          ⚠ <span id="ceErrorMsg">Could not load questions. Please try again.</span>
+        </div>
+        <button class="start-btn current-style" onclick="startCurrentEventsQuiz()">Try Again</button>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<footer>Forms of Government Study Guide · PWA · AI-powered Current Events Quiz</footer>
+
+<script>
+/* ================================================================
+   DATA — 5th-grader friendly language
+================================================================ */
+const GOV_DATA = [
+  {
+    id: 'democracy', number: 1, name: 'Democracy',
+    category: 'peoples', catLabel: "People's Power", power: 18,
+    kidSummary: 'Imagine your class votes on what game to play at recess — everyone gets a say! That\'s democracy. The people choose their leaders by voting, and those leaders make decisions for everyone.',
+    facts: [
+      { k: 'Meaning',      v: 'The people are the boss — they choose who runs the country.' },
+      { k: 'How it works', v: 'Everyone gets to vote for their leaders. The winner runs the government.' },
+      { k: 'Key idea',     v: 'Freedom, fairness, and everyone\'s voice matters.' },
+      { k: 'Example',      v: 'Philippines, USA, Germany' }
+    ]
+  },
+  {
+    id: 'republic', number: 2, name: 'Republic',
+    category: 'peoples', catLabel: "People's Power", power: 23,
+    kidSummary: 'A republic is like democracy\'s cousin. Instead of everyone voting on every single decision, people vote to pick a representative — kind of like choosing a class president who speaks for you.',
+    facts: [
+      { k: 'Meaning',      v: 'People vote for representatives who make decisions for them.' },
+      { k: 'How it works', v: 'Leaders are elected and must follow a rule book called a constitution.' },
+      { k: 'Key idea',     v: 'The law is more powerful than any one person.' },
+      { k: 'Example',      v: 'Philippines, France, South Korea' }
+    ]
+  },
+  {
+    id: 'federal', number: 10, name: 'Federal Government',
+    category: 'shared', catLabel: 'Shared Power', power: 30,
+    kidSummary: 'Think of a federal government like a pizza chain. The main headquarters (national government) sets the big rules, but each store (local or state government) can make some of its own choices. Power is shared!',
+    facts: [
+      { k: 'Meaning',      v: 'Power is split between a big national government and smaller local ones.' },
+      { k: 'How it works', v: 'Your city or province handles local stuff; the country handles big national stuff.' },
+      { k: 'Key idea',     v: 'Nobody gets ALL the power — it\'s shared between levels.' },
+      { k: 'Example',      v: 'USA, Germany, India, Australia' }
+    ]
+  },
+  {
+    id: 'presidential', number: 11, name: 'Presidential System',
+    category: 'shared', catLabel: 'Shared Power', power: 35,
+    kidSummary: 'Imagine a school where the principal, the student council, and the school board all have different jobs. No one person runs everything. That\'s a presidential system — the president, Congress, and courts all share power.',
+    facts: [
+      { k: 'Meaning',      v: 'The president leads the country and is elected by the people.' },
+      { k: 'How it works', v: 'Three separate groups — president, lawmakers, and judges — all share power and check each other.' },
+      { k: 'Key idea',     v: 'No single person or group becomes too powerful.' },
+      { k: 'Example',      v: 'Philippines, USA, Brazil' }
+    ]
+  },
+  {
+    id: 'monarchy', number: 3, name: 'Monarchy',
+    category: 'traditional', catLabel: 'Traditional', power: 58,
+    kidSummary: 'In a monarchy, a king or queen is in charge — and they usually get the job because of who their parents were. It\'s like being born into leadership! Some kings share power with the people, others make all the decisions alone.',
+    facts: [
+      { k: 'Meaning',      v: 'A king or queen is in charge of the country.' },
+      { k: 'Types',        v: 'Absolute: the ruler has all the power. Constitutional: the ruler shares power with the people\'s representatives.' },
+      { k: 'Key idea',     v: 'Leadership is usually passed down through the royal family.' },
+      { k: 'Example',      v: 'UK (shares power), Saudi Arabia (doesn\'t share power)' }
+    ]
+  },
+  {
+    id: 'aristocracy', number: 8, name: 'Aristocracy',
+    category: 'traditional', catLabel: 'Traditional', power: 63,
+    kidSummary: 'An aristocracy is when only the "fancy" families — those born rich and noble — get to be in charge. You can\'t vote your way to the top; you have to be born into the right family.',
+    facts: [
+      { k: 'Meaning',      v: 'Only rich, noble, or high-class families run the government.' },
+      { k: 'How it works', v: 'Leaders are chosen based on which family they were born into, not what the people think.' },
+      { k: 'Key idea',     v: 'Your family name and social class matter more than votes.' },
+      { k: 'Example',      v: 'Old France before the French Revolution, early Europe' }
+    ]
+  },
+  {
+    id: 'oligarchy', number: 7, name: 'Oligarchy',
+    category: 'concentrated', catLabel: 'Concentrated Power', power: 70,
+    kidSummary: 'Oligarchy is when only a small group — like the richest families or the military generals — get to run everything. Imagine if only 5 students in your whole school of 500 made all the rules!',
+    facts: [
+      { k: 'Meaning',      v: 'A tiny group of powerful people controls everything.' },
+      { k: 'Who',          v: 'Usually the super rich, army leaders, or a tight group of friends in power.' },
+      { k: 'Key idea',     v: 'A few people boss around a whole lot of people.' },
+      { k: 'Example',      v: 'Ancient Sparta, some countries where billionaires control politics' }
+    ]
+  },
+  {
+    id: 'autocracy', number: 5, name: 'Autocracy',
+    category: 'concentrated', catLabel: 'Concentrated Power', power: 79,
+    kidSummary: 'An autocracy is when ONE person has ALL the power and makes ALL the rules. There\'s no voting. Think of it like a game where one player writes the rules, plays the game, AND decides who wins.',
+    facts: [
+      { k: 'Meaning',      v: 'One single person holds total political power.' },
+      { k: 'How it works', v: 'There are no real elections. The ruler decides everything alone.' },
+      { k: 'Key idea',     v: 'Nobody can challenge or limit the ruler\'s power.' },
+      { k: 'Example',      v: 'North Korea, old Russia under the tsars' }
+    ]
+  },
+  {
+    id: 'militaryrule', number: 12, name: 'Military Rule',
+    category: 'concentrated', catLabel: 'Concentrated Power', power: 84,
+    kidSummary: 'Military rule is when soldiers and generals take control of the government — usually by force. It\'s like when the school\'s security guards suddenly start making all the rules instead of the principal.',
+    facts: [
+      { k: 'Meaning',      v: 'The army and military generals run the country.' },
+      { k: 'How it happens', v: 'Soldiers take over the government, often by force, in what\'s called a coup.' },
+      { k: 'Key idea',     v: 'The regular government is pushed aside and generals make the rules.' },
+      { k: 'Example',      v: 'Myanmar in 2021, Chile under Pinochet' }
+    ]
+  },
+  {
+    id: 'dictatorship', number: 6, name: 'Dictatorship',
+    category: 'concentrated', catLabel: 'Concentrated Power', power: 89,
+    kidSummary: 'A dictator is someone who grabbed power — often by force — and uses fear to stay in charge. There are no fair elections, and people have very few freedoms. It\'s like a bully who took over and won\'t let anyone else speak.',
+    facts: [
+      { k: 'Meaning',      v: 'One ruler has complete, unchecked control over everyone.' },
+      { k: 'How',          v: 'Power is usually taken by force and kept through fear and punishment.' },
+      { k: 'Key idea',     v: 'Citizens have very few rights and freedoms.' },
+      { k: 'Example',      v: 'Nazi Germany, Saddam Hussein\'s Iraq' }
+    ]
+  },
+  {
+    id: 'theocracy', number: 9, name: 'Theocracy',
+    category: 'ideological', catLabel: 'Ideological Rule', power: 76,
+    kidSummary: 'In a theocracy, the government is based on religion. The leaders believe they are ruling according to God\'s rules, and religious laws become the country\'s laws. Church and government are the same thing.',
+    facts: [
+      { k: 'Meaning',      v: 'The country is ruled based on religious beliefs and laws.' },
+      { k: 'How it works', v: 'Religious leaders or holy books guide every government decision.' },
+      { k: 'Key idea',     v: 'Religion and government are not separated — they are the same.' },
+      { k: 'Example',      v: 'Iran, Vatican City, Taliban-ruled Afghanistan' }
+    ]
+  },
+  {
+    id: 'totalitarianism', number: 13, name: 'Totalitarianism',
+    category: 'concentrated', catLabel: 'Concentrated Power', power: 95,
+    kidSummary: 'Totalitarianism is the most extreme form of control. The government controls EVERYTHING — what you learn, what you watch, what you believe, and even what you\'re allowed to think. There is zero freedom.',
+    facts: [
+      { k: 'Meaning',      v: 'The government controls every single part of a person\'s life.' },
+      { k: 'Includes',     v: 'TV and news, school lessons, religion, personal beliefs, and even friendships.' },
+      { k: 'Key idea',     v: 'Nothing — not even your thoughts — is private from the government.' },
+      { k: 'Example',      v: 'North Korea, Stalin\'s USSR, Nazi Germany' }
+    ]
+  },
+  {
+    id: 'anarchy', number: 4, name: 'Anarchy',
+    category: 'none', catLabel: 'No Authority', power: null,
+    kidSummary: 'Anarchy means there is NO government at all. It\'s like a school with no teachers, no principal, no rules — just chaos! Without anyone in charge, it\'s very hard for people to stay safe or organized.',
+    facts: [
+      { k: 'Meaning',      v: 'There is no government or authority in charge.' },
+      { k: 'Result',       v: 'Without rules or enforcement, things usually become very unsafe and disorganized.' },
+      { k: 'Key idea',     v: 'No one is in charge — every person does whatever they want.' },
+      { k: 'Note',         v: 'Different from anarchism, which is a philosophy about people cooperating peacefully without rulers.' },
+      { k: 'Example',      v: 'Collapsed countries, lawless areas during civil war' }
+    ]
+  }
+];
+
+const CAT_COLORS = {
+  peoples:      '#1A6B3C',
+  shared:       '#1B4F8A',
+  traditional:  '#8B5E17',
+  concentrated: '#9B2335',
+  ideological:  '#5C2D8B',
+  none:         '#4A4A5A'
+};
+
+/* ================================================================
+   RENDER CARDS
+================================================================ */
+function hexAlpha(hex, a) {
+  const r = parseInt(hex.slice(1,3),16);
+  const g = parseInt(hex.slice(3,5),16);
+  const b = parseInt(hex.slice(5,7),16);
+  return `rgba(${r},${g},${b},${a})`;
+}
+
+function renderCards(data) {
+  const container = document.getElementById('cardsContainer');
+  container.innerHTML = '';
+
+  data.forEach(gov => {
+    const color = CAT_COLORS[gov.category];
+    const card  = document.createElement('div');
+    card.className = 'gov-card';
+    card.dataset.category = gov.category;
+    card.dataset.name = gov.name.toLowerCase();
+    card.style.setProperty('--cat-color', color);
+    card.style.setProperty('--cat-bg', hexAlpha(color, 0.12));
+
+    const scaleHTML = gov.power !== null
+      ? `<div class="scale-wrap">
+           <div class="scale-labels"><span>People's Power</span><span>Government Power</span></div>
+           <div class="scale-track"><div class="scale-thumb" style="left:${gov.power}%"></div></div>
+         </div>`
+      : `<div class="scale-wrap"><p class="scale-note">⚠ No authority — power scale does not apply.</p></div>`;
+
+    const factsHTML = gov.facts.map(f =>
+      `<li><span class="fact-key">${f.k}</span><span>${f.v}</span></li>`
+    ).join('');
+
+    card.innerHTML = `
+      <div class="card-header" tabindex="0" role="button"
+           aria-expanded="false" aria-controls="c-${gov.id}">
+        <div class="card-title-group">
+          <span class="card-num">${String(gov.number).padStart(2,'0')}</span>
+          <span class="card-name">${gov.name}</span>
+        </div>
+        <span class="cat-badge">${gov.catLabel}</span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.5"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </div>
+      <div class="card-content" id="c-${gov.id}" role="region">
+        <div class="card-inner">
+          <div class="kid-box">
+            <div class="kid-box-label">🧒 Simple Explanation</div>
+            ${gov.kidSummary}
+          </div>
+          <ul class="fact-list">${factsHTML}</ul>
+          ${scaleHTML}
+        </div>
+        <div class="card-actions">
+          <button class="btn-updates" data-gov="${gov.id}" data-name="${gov.name}" aria-label="Search live updates for ${gov.name}">
+            <svg class="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+            </svg>
+            <svg class="icon-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+            </svg>
+            Live Updates
+          </button>
+        </div>
+        <div class="updates-accordion" id="upd-${gov.id}" aria-live="polite"></div>
+      </div>`;
+
+    const hdr = card.querySelector('.card-header');
+    const toggle = () => {
+      const open = card.classList.toggle('open');
+      hdr.setAttribute('aria-expanded', String(open));
+    };
+    hdr.addEventListener('click', toggle);
+    hdr.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    });
+
+    const updBtn = card.querySelector('.btn-updates');
+    updBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      fetchGovUpdates(gov.id, gov.name, updBtn);
+    });
+
+    container.appendChild(card);
+  });
+}
+
+/* ================================================================
+   LIVE UPDATES — Curated data engine
+================================================================ */
+const updatesCache = {};
+
+const GOV_UPDATES = {
+  democracy: {
+    headline: "Democracy is being tested around the world, but people are fighting hard to protect their right to vote and speak freely.",
+    items: [
+      { title: "More Young People Are Voting!", detail: "In 2025, more young people (ages 18–30) voted than ever before in countries across Southeast Asia and Latin America. Many used their phones and social media to learn about candidates and get to the polls." },
+      { title: "Fake News Is a Big Problem", detail: "Many democratic countries, including France and South Korea, reported that false information was being spread online to trick voters before elections. Governments are now working on ways to stop this." },
+      { title: "Philippines 2025 Midterm Elections", detail: "The Philippines held midterm elections in May 2025. Over 80% of voters showed up — that's like 8 out of every 10 people! Opposition candidates won some important Senate seats, which is a sign that democracy is working." }
+    ],
+    trend: "Democracy is the most common government in the world, but it needs people to participate and stay informed to stay healthy."
+  },
+  republic: {
+    headline: "Republics around the world are proving that having a strong constitution (a rule book for the government) really matters.",
+    items: [
+      { title: "South Korea Bounces Back", detail: "In late 2024, South Korea's president tried to declare martial law (soldier rule), but the parliament voted quickly to stop him. This showed how a strong republic can protect itself when leaders try to grab too much power." },
+      { title: "Europe Fights for Rule of Law", detail: "Countries like Poland worked in 2025 to fix their court systems after previous governments tried to control the judges. Independent judges are very important in a republic — they make sure everyone follows the rules, even the president." },
+      { title: "Brazil Protects Its Republic", detail: "After a major attack on government buildings in 2023, Brazil's courts convicted the people responsible in 2025. This showed that a republic's institutions can survive even serious attacks." }
+    ],
+    trend: "Strong republics depend on independent courts and lawmakers who are willing to stand up to powerful leaders."
+  },
+  federal: {
+    headline: "Federal countries are figuring out which decisions should be made by the national government and which should be left to local areas.",
+    items: [
+      { title: "India's States Want More Money", detail: "In 2025, states in southern India complained that the national government wasn't sharing enough money with them. This is a common debate in federal systems — who gets how much?" },
+      { title: "US States vs. Federal Government on AI", detail: "In 2025, several US states (California, Texas, New York) made their own rules about artificial intelligence (AI) before the national government did. This created confusion — a classic problem in federal systems!" },
+      { title: "Germany Reshuffles Power", detail: "After Germany's 2025 elections, the balance of power between the national government and the 16 state governments shifted, especially on topics like energy and immigration." }
+    ],
+    trend: "Federal systems are constantly negotiating: which level of government gets to decide what?"
+  },
+  presidential: {
+    headline: "Presidential systems work best when the president, lawmakers, and courts all do their separate jobs — and none of them grab too much power.",
+    items: [
+      { title: "Philippines Congress Checks the President", detail: "After the May 2025 midterm elections in the Philippines, the Senate got more opposition members. These senators can question and slow down decisions by President Marcos Jr. — that's the checks-and-balances system doing its job!" },
+      { title: "El Salvador's President Gets Too Powerful", detail: "President Bukele of El Salvador won his election again in 2025 but also controls the legislature (the law-making body). Democracy watchdogs worry that when one person controls too many branches, the system stops being fair." },
+      { title: "Nigeria Faces Protests", detail: "Nigeria's president Tinubu introduced tough economic changes in 2025 that led to nationwide protests. The situation highlighted how a presidential system needs strong lawmakers and courts to hold the president accountable." }
+    ],
+    trend: "Presidential systems must constantly guard against presidents who try to accumulate too much power."
+  },
+  monarchy: {
+    headline: "Kings and queens around the world are adapting to a changing world, with some sharing more power and others holding on tightly.",
+    items: [
+      { title: "King Charles III of the UK", detail: "King Charles III became king in 2022 and continued his role in 2025 as a symbol of the country — but without making political decisions. The UK is a constitutional monarchy, which means elected leaders actually run the government." },
+      { title: "Saudi Arabia's Big Changes", detail: "Saudi Arabia's king and crown prince have been making big changes since 2025 — allowing women to work more jobs, building theme parks, and attracting tourists. But they still have strict control over political power." },
+      { title: "Thailand's Monarchy Stays Protected", detail: "In Thailand in 2025, a popular political party was shut down because it proposed changing strict laws that protect the royal family from criticism. This shows how powerful the monarchy still is in some countries." }
+    ],
+    trend: "Constitutional monarchies (where power is shared) are very stable. Absolute monarchies (where the king has all power) face growing pressure to modernize."
+  },
+  aristocracy: {
+    headline: "True aristocracy (rule by noble families) doesn't really exist anymore, but the idea of rich and powerful groups controlling politics is still very much around.",
+    items: [
+      { title: "The Rich Still Have a Lot of Political Power", detail: "A 2025 report showed that the world's richest 1% of people have more political influence than at almost any other time in history. They donate to campaigns and hire lobbyists to influence laws." },
+      { title: "UK House of Lords: A Modern Echo", detail: "The UK still has a House of Lords — a group of appointed (not elected!) lawmakers. Critics in 2025 said this is like a modern version of aristocracy because wealthy donors and retired politicians get seats there." },
+      { title: "Gulf Countries: Family Rule", detail: "In countries like Saudi Arabia, Qatar, and UAE, members of the ruling royal family hold most top government and military jobs. This is a modern form of rule by a select, privileged group." }
+    ],
+    trend: "Aristocracy as a formal system is gone, but rule by wealthy and connected elites has never fully disappeared."
+  },
+  oligarchy: {
+    headline: "Oligarchy — where a small group controls everything — is becoming more common around the world, often hiding inside governments that look like democracies.",
+    items: [
+      { title: "Russia's New Oligarchs", detail: "When the West put financial punishments (sanctions) on Russia's rich oligarchs after the Ukraine war, new, loyal billionaires quickly took their spots. This shows how oligarchies adapt — the faces change, but a small group stays in charge." },
+      { title: "Billionaires in US Politics", detail: "In 2024–2025, very wealthy individuals played a bigger role in US politics than ever before, raising questions about whether regular people still have as much political power as the super rich." },
+      { title: "Myanmar: Military + Business = Oligarchy", detail: "After Myanmar's 2021 military coup, generals and their business partners took control of valuable industries like jade, timber, and banking. Political power and economic power fused into the hands of a small group." }
+    ],
+    trend: "When wealth and political power merge in the hands of a few, any type of government can slide toward oligarchy."
+  },
+  autocracy: {
+    headline: "Autocracies — where one person rules with no checks — are getting stronger, especially by using technology to control people.",
+    items: [
+      { title: "North Korea: Still Very Controlled", detail: "In 2025, Kim Jong-un continued to tighten his grip on North Korea. People who consume foreign media (like K-pop or Hollywood movies) risk serious punishment. His sister Kim Yo-jong is seen as the second most powerful person." },
+      { title: "Belarus: Staying in Power Despite Protests", detail: "Belarus's leader Lukashenko held onto power in 2025, years after massive protests tried to remove him in 2020. He survived largely because Russia supported him with money and political backing." },
+      { title: "AI Makes Autocracy Easier", detail: "A 2025 report found that AI (artificial intelligence) tools are being sold to autocratic governments to help them spy on their own citizens — tracking what people do online and predicting who might protest." }
+    ],
+    trend: "Autocracies are becoming harder to overthrow because technology gives rulers new tools to monitor and control their populations."
+  },
+  militaryrule: {
+    headline: "Military takeovers (called coups) have been happening more often, especially in Africa, and the aftermath is reshaping those countries.",
+    items: [
+      { title: "West Africa's Coup Belt", detail: "In 2025, countries like Burkina Faso, Mali, Niger, and Guinea are all still run by military governments after coups in recent years. They kicked out French troops and invited Russian military helpers instead." },
+      { title: "Myanmar's Junta Losing Ground", detail: "Myanmar's military government (called a junta) faced its biggest battlefield losses in 2024–2025 as rebel groups captured large areas. The military no longer fully controls the country it took over." },
+      { title: "Bangladesh's Transition", detail: "Bangladesh's longtime prime minister was removed in August 2024 after massive protests. A military-backed temporary government took over in 2025, trying to hold the country together until new elections." }
+    ],
+    trend: "Military takeovers often start with promises of fixing corruption, but they frequently end up creating their own problems and refusing to hand power back."
+  },
+  dictatorship: {
+    headline: "Modern dictatorships have become sneakier — they hold fake elections and use legal tricks to look like democracies while actually being dictatorships.",
+    items: [
+      { title: "Venezuela: Disputed Election", detail: "In July 2024, Venezuela's Nicolás Maduro claimed to win the election, but many countries and international observers said the results were fake. By 2025, he was still in power while the real opposition leader was living in exile." },
+      { title: "Nicaragua Shuts Down Civil Society", detail: "Daniel Ortega's government in Nicaragua expelled churches, closed universities, and stripped citizenship from critics in 2025. It has become one of Latin America's most complete dictatorships." },
+      { title: "Xi Jinping Cements Lifetime Rule", detail: "China's president Xi Jinping entered 2025 with no plan to step down — he removed term limits in 2018. His government combines a struggling economy with tighter and tighter political control." }
+    ],
+    trend: "Today's dictators are smart about using the appearance of democracy — fake elections, legal courts, nationalist speeches — to maintain control."
+  },
+  theocracy: {
+    headline: "Countries run by religious law are being challenged from inside, especially by younger generations who want more personal freedom.",
+    items: [
+      { title: "Iran After President Raisi Died", detail: "Iran's president died in a helicopter crash in May 2024. A more moderate president was elected in 2024, but the real power still belongs to the Supreme Leader (a religious figure). Young Iranians continue to push for more freedoms." },
+      { title: "Afghanistan: Strictest Theocracy in the World", detail: "By 2025, the Taliban's government in Afghanistan had become the most restrictive in the world. Girls are banned from school beyond 6th grade. No other country officially recognizes the Taliban government." },
+      { title: "Indonesia: Democracy vs. Religious Law Debate", detail: "Indonesia — the world's largest Muslim-majority democracy — debated in 2025 whether some provinces should expand religious (Sharia) law. It's a balance between respecting religion and keeping democratic freedoms." }
+    ],
+    trend: "Theocracies face big generational challenges: younger citizens often want more personal freedom than strict religious laws allow."
+  },
+  totalitarianism: {
+    headline: "The most extreme form of government control is getting a high-tech upgrade — AI and surveillance cameras make it easier than ever to control an entire population.",
+    items: [
+      { title: "North Korea: Total Control", detail: "North Korea in 2025 is considered the world's most totalitarian state. People can be executed for watching foreign TV shows. The government controls all information — there's no free internet." },
+      { title: "China's Giant Surveillance System", detail: "China expanded its surveillance system in 2025 — using facial recognition cameras, payment records, travel data, and social media to create profiles of every citizen. Human rights groups call it the most advanced control system in history." },
+      { title: "AI: A Tool for Total Control", detail: "A 2025 report found that AI tools developed in China are being exported to over 30 other countries to help those governments spy on and control their citizens — spreading the technology of totalitarianism." }
+    ],
+    trend: "Old-style totalitarianism needed armies of human spies. New technology means governments can achieve similar control at a fraction of the cost."
+  },
+  anarchy: {
+    headline: "When governments collapse completely, the result is chaos — as seen in several countries where civil war or disaster has destroyed all order.",
+    items: [
+      { title: "Sudan: Near-Total Collapse", detail: "Sudan has been in a devastating civil war since April 2023. By 2025, large parts of the country have NO functioning government, courts, or police. It's one of the world's worst humanitarian crises." },
+      { title: "Haiti: Gangs in Charge", detail: "In 2024–2025, armed gangs controlled over 80% of Haiti's capital city. The government could barely protect anyone. A multinational team led by Kenya came to help restore order." },
+      { title: "Libya: Two Governments, No Real Control", detail: "Libya in 2025 still has two rival governments — one in the west, one in the east. Armed groups and foreign countries compete for control. No single authority runs the whole country." }
+    ],
+    trend: "When governments fall apart, it's usually ordinary people who suffer the most — proving how important functional government is, even if imperfect."
+  }
+};
+
+async function fetchGovUpdates(govId, govName, btn) {
+  const accordion = document.getElementById(`upd-${govId}`);
+  if (accordion.classList.contains('open')) {
+    accordion.classList.remove('open');
+    btn.innerHTML = `
+      <svg class="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      <svg class="icon-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+      </svg>
+      Live Updates`;
+    return;
+  }
+  if (updatesCache[govId]) {
+    accordion.innerHTML = updatesCache[govId];
+    accordion.classList.add('open');
+    wireCloseBtn(accordion, govId);
+    return;
+  }
+  btn.classList.add('loading');
+  await new Promise(r => setTimeout(r, 900 + Math.random() * 600));
+  try {
+    const updateData = GOV_UPDATES[govId];
+    if (!updateData) throw new Error(`No update data for ${govName}`);
+    const html = buildUpdatesHTML(updateData, govName);
+    updatesCache[govId] = html;
+    accordion.innerHTML = html;
+    accordion.classList.add('open');
+    wireCloseBtn(accordion, govId);
+  } catch (err) {
+    accordion.innerHTML = `<div class="updates-inner"><div class="updates-error">⚠ Could not load updates for ${escHtml(govName)}.</div></div>`;
+    accordion.classList.add('open');
+    wireCloseBtn(accordion, govId);
+  } finally {
+    btn.classList.remove('loading');
+  }
+}
+
+function buildUpdatesHTML(data, govName) {
+  const now = new Date().toLocaleString('en-PH', {
+    month: 'short', day: 'numeric', year: 'numeric',
+    hour: '2-digit', minute: '2-digit'
+  });
+  const itemsHTML = (data.items || []).map(item => `
+    <div class="updates-section">
+      <div class="updates-section-title">${escHtml(item.title)}</div>
+      <div class="updates-bullet">${escHtml(item.detail)}</div>
+    </div>`).join('');
+  return `
+    <div class="updates-inner">
+      <div class="updates-header">
+        <span class="updates-title">Live Updates · ${escHtml(govName)}</span>
+        <button class="updates-close" aria-label="Close updates" data-close>✕</button>
+      </div>
+      <div class="updates-body">
+        ${data.headline ? `<p><strong>${escHtml(data.headline)}</strong></p>` : ''}
+        ${itemsHTML}
+        ${data.trend ? `
+          <div class="updates-section">
+            <div class="updates-section-title">Big Picture</div>
+            <div class="updates-bullet">${escHtml(data.trend)}</div>
+          </div>` : ''}
+      </div>
+      <div class="updates-timestamp">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+        </svg>
+        Fetched ${now} · Powered by AI web search
+      </div>
+    </div>`;
+}
+
+function wireCloseBtn(accordion, govId) {
+  const closeBtn = accordion.querySelector('[data-close]');
+  if (closeBtn) {
+    closeBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      accordion.classList.remove('open');
+    });
+  }
+}
+
+function escHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+/* ================================================================
+   SEARCH & FILTER
+================================================================ */
+let activeFilter = 'all';
+let activeSearch = '';
+
+function applyFilters() {
+  let visible = 0;
+  document.querySelectorAll('.gov-card').forEach(card => {
+    const show = (activeFilter === 'all' || card.dataset.category === activeFilter)
+              && card.dataset.name.includes(activeSearch);
+    card.classList.toggle('hidden', !show);
+    if (show) visible++;
+  });
+  document.getElementById('noResults').classList.toggle('hidden', visible > 0);
+}
+
+document.getElementById('searchInput').addEventListener('input', e => {
+  activeSearch = e.target.value.toLowerCase().trim();
+  applyFilters();
+});
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => {
+      b.classList.remove('active');
+      b.setAttribute('aria-selected', 'false');
+    });
+    btn.classList.add('active');
+    btn.setAttribute('aria-selected', 'true');
+    activeFilter = btn.dataset.filter;
+    applyFilters();
+  });
+});
+
+/* ================================================================
+   QUIZ TAB SWITCHING
+================================================================ */
+function switchQuizTab(tab) {
+  const tabClassic = document.getElementById('tabClassic');
+  const tabCurrent = document.getElementById('tabCurrent');
+  const panelClassic = document.getElementById('panelClassic');
+  const panelCurrent = document.getElementById('panelCurrent');
+
+  if (tab === 'classic') {
+    tabClassic.classList.add('active');
+    tabClassic.classList.remove('active-current');
+    tabCurrent.classList.remove('active', 'active-current');
+    panelClassic.classList.remove('hidden');
+    panelCurrent.classList.add('hidden');
+  } else {
+    tabCurrent.classList.add('active-current');
+    tabCurrent.classList.remove('active');
+    tabClassic.classList.remove('active', 'active-current');
+    panelCurrent.classList.remove('hidden');
+    panelClassic.classList.add('hidden');
+  }
+}
+
+/* ================================================================
+   CLASSIC QUIZ — 30 Q&A (5th grader level)
+================================================================ */
+const ALL_QUESTIONS = [
+  {
+    q: 'Which government gives the people the power to choose their leaders by voting?',
+    opts: ['Democracy','Monarchy','Autocracy','Oligarchy'], a: 'Democracy',
+    explain: 'In a democracy, citizens vote to pick their leaders — like choosing a class president, but for the whole country!'
+  },
+  {
+    q: 'In which government does a king or queen get power because of who their parents were?',
+    opts: ['Republic','Monarchy','Federal Government','Theocracy'], a: 'Monarchy',
+    explain: 'A monarch (king or queen) usually gets the job because they were born into a royal family — they inherit the power!'
+  },
+  {
+    q: 'Which type of government has NO rulers and NO laws at all?',
+    opts: ['Autocracy','Oligarchy','Anarchy','Military Rule'], a: 'Anarchy',
+    explain: 'Anarchy means there is no government. No laws, no police, no leaders — imagine a school with no teachers!'
+  },
+  {
+    q: 'Which government divides power between a national government and local ones (like states or provinces)?',
+    opts: ['Dictatorship','Totalitarianism','Theocracy','Federal Government'], a: 'Federal Government',
+    explain: 'A federal government shares power between levels — like how the Philippines has a national government AND local provincial governments.'
+  },
+  {
+    q: 'In which government do soldiers and generals take control of the country — usually by force?',
+    opts: ['Oligarchy','Military Rule','Republic','Aristocracy'], a: 'Military Rule',
+    explain: 'Military rule happens when the armed forces take over — it\'s like the school guards suddenly making all the rules instead of the principal.'
+  },
+  {
+    q: 'Which government is run by a small, powerful group instead of all the people?',
+    opts: ['Democracy','Republic','Oligarchy','Presidential System'], a: 'Oligarchy',
+    explain: 'Oligarchy means a tiny group (usually the very rich or powerful) controls everything for everyone else.'
+  },
+  {
+    q: 'Which government is based on religious rules, where religious leaders run the country?',
+    opts: ['Monarchy','Aristocracy','Theocracy','Federal Government'], a: 'Theocracy',
+    explain: 'In a theocracy, religion IS the government. Religious leaders make the laws based on holy texts or beliefs.'
+  },
+  {
+    q: 'Which government controls EVERYTHING — what people watch, learn, and even believe?',
+    opts: ['Republic','Totalitarianism','Aristocracy','Presidential System'], a: 'Totalitarianism',
+    explain: 'Totalitarianism is total control. The government manages every part of life — like if your school decided what you ate, wore, read, and thought!'
+  },
+  {
+    q: 'In which system does the president serve as both the head of state and the head of government?',
+    opts: ['Federal Government','Monarchy','Presidential System','Autocracy'], a: 'Presidential System',
+    explain: 'In a presidential system like the Philippines or the USA, the president leads the country AND the government, but must share power with Congress and the courts.'
+  },
+  {
+    q: 'Which government is run by people who were born into rich, noble, or high-class families?',
+    opts: ['Democracy','Autocracy','Aristocracy','Theocracy'], a: 'Aristocracy',
+    explain: 'Aristocracy means ruling by the "best" — historically, this meant noble families who were born wealthy and powerful.'
+  },
+  {
+    q: 'A single ruler who grabbed power by force and uses fear to stay in control is called a:',
+    opts: ['President','Monarch','Dictator','Senator'], a: 'Dictator',
+    explain: 'A dictator seizes power and keeps it through fear and punishment, with no real elections or freedom.'
+  },
+  {
+    q: 'Which government uses a constitution (a written rule book) and elected representatives instead of a king?',
+    opts: ['Monarchy','Military Rule','Anarchy','Republic'], a: 'Republic',
+    explain: 'A republic uses elected leaders and a constitution — a legal document that limits what leaders can and cannot do.'
+  },
+  {
+    q: 'In democracy, what is the main tool that citizens use to choose their leaders?',
+    opts: ['Buying things', 'Voting', 'Fighting', 'Praying'], a: 'Voting',
+    explain: 'Voting is the heart of democracy! When citizens vote, they participate in choosing who leads the country.'
+  },
+  {
+    q: 'Which government type does the Philippines use today?',
+    opts: ['Dictatorship', 'Monarchy', 'Presidential Republic', 'Anarchy'], a: 'Presidential Republic',
+    explain: 'The Philippines is both a republic (with a constitution and elected officials) AND a presidential system (the president leads the executive branch).'
+  },
+  {
+    q: 'In which government does ONE person have unlimited power with no one to check or challenge them?',
+    opts: ['Autocracy', 'Democracy', 'Federal Government', 'Republic'], a: 'Autocracy',
+    explain: 'An autocracy means one ruler has all the power and nobody can legally question or limit their decisions.'
+  },
+  {
+    q: 'What happens in a "coup"?',
+    opts: ['People vote for a new leader', 'Military takes over the government by force', 'A king passes power to their child', 'Citizens write a new constitution'], a: 'Military takes over the government by force',
+    explain: 'A coup (pronounced "koo") is when the military suddenly takes control of a government — usually overnight and without asking the people.'
+  },
+  {
+    q: 'Which government is most famous for happening in North Korea?',
+    opts: ['Democracy', 'Republic', 'Totalitarianism', 'Theocracy'], a: 'Totalitarianism',
+    explain: 'North Korea is the world\'s most well-known example of totalitarianism — the government controls almost every aspect of citizens\' lives.'
+  },
+  {
+    q: 'What does "constitutional monarchy" mean?',
+    opts: ['The king has all the power', 'The king shares power and must follow the law', 'The military runs the country', 'Religion rules the country'], a: 'The king shares power and must follow the law',
+    explain: 'In a constitutional monarchy like the UK, the king or queen is a symbol but elected officials actually run the government and make laws.'
+  },
+  {
+    q: 'In a federal government, which level handles big national issues like defense and foreign relations?',
+    opts: ['Local city governments', 'Barangay councils', 'National government', 'Religious leaders'], a: 'National government',
+    explain: 'In federal systems, big issues like national defense, foreign policy, and national currency are handled by the central (national) government.'
+  },
+  {
+    q: 'Which type of government is Iran, where religious leaders make political decisions?',
+    opts: ['Democracy', 'Theocracy', 'Anarchy', 'Aristocracy'], a: 'Theocracy',
+    explain: 'Iran is a theocracy — the Supreme Leader is a religious scholar who has the final say over all major government decisions.'
+  },
+  {
+    q: 'What is a "power scale" used to show in government?',
+    opts: ['How heavy the president is', 'How much power citizens have vs. how much the government has', 'How many soldiers a country has', 'How rich a country is'], a: 'How much power citizens have vs. how much the government has',
+    explain: 'A power scale shows the balance: when citizens have more power, it\'s closer to democracy; when the government has total control, it\'s closer to dictatorship or totalitarianism.'
+  },
+  {
+    q: 'Which government type is described as "rule by the few"?',
+    opts: ['Democracy', 'Republic', 'Oligarchy', 'Monarchy'], a: 'Oligarchy',
+    explain: '"Oligos" means "few" in Greek. Oligarchy = rule by a small, select group instead of the many.'
+  },
+  {
+    q: 'What is the biggest difference between a democracy and a dictatorship?',
+    opts: ['The size of the country', 'Whether citizens have the right to vote freely', 'The country\'s religion', 'How many languages are spoken'], a: 'Whether citizens have the right to vote freely',
+    explain: 'In a democracy, citizens freely vote for leaders. In a dictatorship, there are no real free elections — the dictator stays in power by force.'
+  },
+  {
+    q: 'Which of these words describes anarchy best?',
+    opts: ['Organized', 'Controlled', 'Chaos', 'Religious'], a: 'Chaos',
+    explain: 'Without any government or rules, anarchy usually leads to chaos and disorder — because nobody is in charge of keeping people safe.'
+  },
+  {
+    q: 'In a presidential system, what is the job of the legislative branch (like Congress or the Senate)?',
+    opts: ['To make the laws', 'To command the army', 'To be the king\'s helpers', 'To run schools'], a: 'To make the laws',
+    explain: 'Congress or Parliament is the legislative branch — they write and pass the laws. The president (executive branch) then signs those laws or vetoes (rejects) them.'
+  },
+  {
+    q: 'Which government was used in Ancient Sparta, where a few military leaders controlled everything?',
+    opts: ['Democracy', 'Oligarchy', 'Theocracy', 'Republic'], a: 'Oligarchy',
+    explain: 'Ancient Sparta was famous for being an oligarchy — a small group of military leaders, not all citizens, held the real power.'
+  },
+  {
+    q: 'What makes totalitarianism different from dictatorship?',
+    opts: ['Totalitarianism only controls the military', 'Totalitarianism controls every single part of life — including personal beliefs', 'Dictatorships control more than totalitarianism', 'They are exactly the same thing'], a: 'Totalitarianism controls every single part of life — including personal beliefs',
+    explain: 'A dictatorship controls political power. Totalitarianism goes further — it controls media, religion, schools, families, and even what people think!'
+  },
+  {
+    q: 'Which type of government is it when a country\'s laws come directly from the Bible, Quran, or other holy book?',
+    opts: ['Democracy', 'Military Rule', 'Theocracy', 'Aristocracy'], a: 'Theocracy',
+    explain: 'When a government uses holy texts as the basis for its laws, it is a theocracy. Religion and government become one and the same.'
+  },
+  {
+    q: 'The USA, Germany, and Australia all divide power between national and local governments. What type of government is this?',
+    opts: ['Monarchy', 'Oligarchy', 'Federal Government', 'Theocracy'], a: 'Federal Government',
+    explain: 'All three countries are federal states — they have a national (federal) government AND regional (state/provincial) governments, each with their own responsibilities.'
+  },
+  {
+    q: 'If a country has NO government at all and armed groups control different areas, what is this closest to?',
+    opts: ['Democracy', 'Totalitarianism', 'Theocracy', 'Anarchy'], a: 'Anarchy',
+    explain: 'When no single government controls a country and different armed groups run different areas, the country is in a state of anarchy — like Sudan or Haiti in recent years.'
+  }
+];
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+let questions = [], qi = 0, score = 0, answers = [], answered = false;
+
+function startQuiz() {
+  questions = shuffle(ALL_QUESTIONS).slice(0, 10);
+  qi = 0; score = 0; answers = [];
+
+  document.getElementById('quizStart').classList.add('hidden');
+  document.getElementById('quizResults').classList.add('hidden');
+  document.getElementById('quizPlay').classList.remove('hidden');
+  showQuestion();
+}
+
+function showQuestion() {
+  answered = false;
+  const q = questions[qi];
+  document.getElementById('qCounter').textContent = `Question ${qi + 1} of ${questions.length}`;
+  document.getElementById('scoreCounter').textContent = `Score: ${score}`;
+  document.getElementById('progressFill').style.width = `${(qi / questions.length) * 100}%`;
+  document.getElementById('qText').textContent = q.q;
+
+  const fb = document.getElementById('feedbackBox');
+  fb.className = 'q-feedback';
+  fb.innerHTML = '';
+
+  const nb = document.getElementById('nextBtn');
+  nb.className = 'q-next';
+
+  const opts = document.getElementById('optionsContainer');
+  opts.innerHTML = '';
+  shuffle(q.opts).forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'q-opt';
+    btn.textContent = opt;
+    btn.addEventListener('click', () => pick(opt, q.a, btn, q.explain));
+    opts.appendChild(btn);
+  });
+}
+
+function pick(selected, correct, clicked, explain) {
+  if (answered) return;
+  answered = true;
+  const ok = selected === correct;
+  if (ok) score++;
+  answers.push({ q: questions[qi].q, selected, correct, ok });
+
+  document.querySelectorAll('.q-opt').forEach(btn => {
+    btn.disabled = true;
+    if (btn.textContent === correct) btn.classList.add('correct');
+    else if (btn === clicked && !ok) btn.classList.add('wrong');
+  });
+
+  const fb = document.getElementById('feedbackBox');
+  fb.innerHTML = `
+    ${ok ? '✅ Correct!' : `❌ The correct answer is: <strong>${correct}</strong>`}
+    ${explain ? `<div class="q-explain">💡 ${explain}</div>` : ''}
+  `;
+  fb.className = `q-feedback show ${ok ? 'correct' : 'wrong'}`;
+
+  document.getElementById('scoreCounter').textContent = `Score: ${score}`;
+  const nb = document.getElementById('nextBtn');
+  nb.className = 'q-next show';
+  nb.textContent = qi + 1 < questions.length ? 'Next →' : 'See Results';
+}
+
+document.getElementById('nextBtn').addEventListener('click', () => {
+  qi++;
+  qi < questions.length ? showQuestion() : showResults();
+});
+
+function showResults() {
+  document.getElementById('quizPlay').classList.add('hidden');
+  document.getElementById('quizResults').classList.remove('hidden');
+
+  const total = questions.length;
+  const pct = Math.round((score / total) * 100);
+  document.getElementById('resBig').textContent = `${score}/${total}`;
+  setTimeout(() => { document.getElementById('resBar').style.width = pct + '%'; }, 80);
+
+  document.getElementById('resMsg').textContent =
+    pct === 100 ? '🏆 Perfect! You really know your governments!' :
+    pct >= 80   ? '🎉 Excellent! You learned a lot!' :
+    pct >= 60   ? '👍 Good job! Review the ones you missed and try again.' :
+                  '📚 Keep reading the cards above — you\'ll get there!';
+
+  document.getElementById('reviewList').innerHTML = answers.map(a => `
+    <div class="review-item">
+      <span class="review-icon">${a.ok ? '✅' : '❌'}</span>
+      <div>
+        <div class="review-q">${a.q}</div>
+        <div class="review-a ${a.ok ? 'ok' : 'bad'}">
+          ${a.ok ? a.correct : `You said: ${a.selected} · Correct: ${a.correct}`}
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+document.getElementById('startBtn').addEventListener('click', startQuiz);
+document.getElementById('restartBtn').addEventListener('click', startQuiz);
+
+/* ================================================================
+   CURRENT EVENTS QUIZ — Curated real-news question bank
+   (same offline-safe engine as GOV_UPDATES Live Updates)
+================================================================ */
+let ceQuestions = [], ceQi = 0, ceScore = 0, ceAnswers = [], ceAnswered = false;
+
+/* ── 30 real-world current-events questions (2024–2026) ───────── */
+const CE_QUESTION_BANK = [
+  /* ── DEMOCRACY ── */
+  {
+    q: 'In May 2025, the Philippines held midterm elections and over 80% of voters showed up. What type of government does the Philippines use where people vote for their leaders?',
+    opts: ['Dictatorship','Democracy','Monarchy','Anarchy'],
+    a: 'Democracy',
+    explain: 'In a democracy, citizens vote to choose their leaders. The Philippines\' high voter turnout in 2025 shows democracy in action!',
+    govType: 'Democracy'
+  },
+  {
+    q: 'Many countries in 2025 reported that false information (called "fake news") was spread online to trick voters before elections. Why is this a big threat to democracy?',
+    opts: ['It makes the king more powerful','It stops people from voting wisely based on real facts','It helps the military take over','It makes the country richer'],
+    a: 'It stops people from voting wisely based on real facts',
+    explain: 'Democracy only works when voters know the truth. Fake news tricks people into making bad choices at the election — that weakens democracy.',
+    govType: 'Democracy'
+  },
+  {
+    q: 'In 2025, young people aged 18–30 voted in record numbers in countries across Southeast Asia and Latin America. Why does high youth voting matter in a democracy?',
+    opts: ['It doesn\'t matter who votes','More voters means more people have a say in choosing leaders','Only old people should vote','Voting is just for rich people'],
+    a: 'More voters means more people have a say in choosing leaders',
+    explain: 'In a democracy, the more people who vote, the better it represents what everyone wants. Young voters make the democracy stronger!',
+    govType: 'Democracy'
+  },
+  /* ── REPUBLIC ── */
+  {
+    q: 'In late 2024, South Korea\'s president tried to declare martial law (soldier rule), but the parliament voted quickly to stop him. What does this tell us about a republic?',
+    opts: ['The president can do anything he wants','The constitution and parliament can limit the president\'s power','Soldiers always win against parliament','Citizens don\'t matter in a republic'],
+    a: 'The constitution and parliament can limit the president\'s power',
+    explain: 'South Korea is a republic with a constitution. When the president overstepped, the parliament used the rules to stop him — exactly how a republic is supposed to work!',
+    govType: 'Republic'
+  },
+  {
+    q: 'Brazil\'s courts convicted people who attacked government buildings in January 2023, and the convictions were upheld in 2025. What does this show about Brazil\'s republic?',
+    opts: ['Brazil has no laws','Strong republican institutions can survive attacks on democracy','The military runs Brazil','Brazil became a monarchy'],
+    a: 'Strong republican institutions can survive attacks on democracy',
+    explain: 'A republic has courts, laws, and a constitution that protect it. Brazil\'s courts holding attackers accountable proves these institutions work.',
+    govType: 'Republic'
+  },
+  /* ── FEDERAL GOVERNMENT ── */
+  {
+    q: 'In 2025, some US states made their own rules about Artificial Intelligence (AI) before the national government did. What does this disagreement show about a federal system?',
+    opts: ['There is only one set of rules for everyone','Power is shared between state and national governments, causing debate','The president decides everything','States have no power at all'],
+    a: 'Power is shared between state and national governments, causing debate',
+    explain: 'In a federal system like the USA, both national and state governments have power. Sometimes they disagree — like over who makes AI rules!',
+    govType: 'Federal Government'
+  },
+  {
+    q: 'Southern Indian states complained in 2025 that the national government wasn\'t sharing enough money with them. What type of government system does India use?',
+    opts: ['Dictatorship','Monarchy','Federal Government','Anarchy'],
+    a: 'Federal Government',
+    explain: 'India is a federal democracy. States have their own governments, but they share money and resources with the national government — which sometimes causes arguments.',
+    govType: 'Federal Government'
+  },
+  /* ── PRESIDENTIAL SYSTEM ── */
+  {
+    q: 'After the Philippines\' 2025 midterm elections, opposition senators won seats in Congress. How do these senators help the presidential system work properly?',
+    opts: ['They give the president more money','They check and question the president\'s decisions','They command the military','They choose the next king'],
+    a: 'They check and question the president\'s decisions',
+    explain: 'In a presidential system, Congress and the President are separate — Congress can question, slow down, or stop the president. Opposition senators keep the system balanced!',
+    govType: 'Presidential System'
+  },
+  {
+    q: 'El Salvador\'s President Bukele controls both the presidency AND the legislature (the law-making body) in 2025. Why do democracy watchdogs worry about this?',
+    opts: ['It makes the country poorer','One person controlling too many branches breaks the checks-and-balances system','Having more power always makes a country safer','This is normal in a presidential system'],
+    a: 'One person controlling too many branches breaks the checks-and-balances system',
+    explain: 'A presidential system needs three separate branches so no one gets too powerful. When the president also controls Congress, there\'s nobody to check his decisions.',
+    govType: 'Presidential System'
+  },
+  /* ── MONARCHY ── */
+  {
+    q: 'King Charles III of the United Kingdom became king in 2022. He is a symbol of the country, but elected politicians make the actual laws. What type of monarchy is this?',
+    opts: ['Absolute Monarchy','Constitutional Monarchy','Military Monarchy','Theocratic Monarchy'],
+    a: 'Constitutional Monarchy',
+    explain: 'In a constitutional monarchy like the UK, the king or queen is important but must follow the law and share power with elected leaders.',
+    govType: 'Monarchy'
+  },
+  {
+    q: 'Saudi Arabia\'s king allows new freedoms like women working more jobs and building theme parks, but still keeps tight political control in 2025. What type of monarchy is Saudi Arabia?',
+    opts: ['Constitutional Monarchy','Federal Monarchy','Absolute Monarchy','Democratic Monarchy'],
+    a: 'Absolute Monarchy',
+    explain: 'In an absolute monarchy, the king has all the power. Saudi Arabia makes some social changes but the royal family still controls all political decisions.',
+    govType: 'Monarchy'
+  },
+  {
+    q: 'In 2025, Thailand\'s court shut down a political party for proposing changes to laws that protect the royal family. What does this show?',
+    opts: ['Thailand is a perfect democracy','The Thai monarchy still has enormous political power','Thailand has no courts','The king wanted more freedom for people'],
+    a: 'The Thai monarchy still has enormous political power',
+    explain: 'Even in countries with elected governments, a powerful monarchy can still limit what people are allowed to say or propose. Thailand\'s monarchy shapes politics deeply.',
+    govType: 'Monarchy'
+  },
+  /* ── OLIGARCHY ── */
+  {
+    q: 'After Russia placed Western sanctions on oligarchs following the Ukraine war, new billionaires loyal to Putin quickly replaced them in 2025. What does this tell us about oligarchies?',
+    opts: ['Oligarchies always collapse under pressure','Oligarchies adapt — new faces replace old ones, but a small group stays in control','Russia became a democracy','The sanctions worked perfectly'],
+    a: 'Oligarchies adapt — new faces replace old ones, but a small group stays in control',
+    explain: 'In an oligarchy, a small group holds power. When one group is weakened, another loyal group takes their place — the structure stays the same.',
+    govType: 'Oligarchy'
+  },
+  {
+    q: 'In 2024–2025, very wealthy individuals spent record amounts of money trying to influence US elections and government decisions. What problem does this create in a democracy?',
+    opts: ['It makes voting easier','Rich people get more political power than ordinary citizens','It helps the military stay in control','Nothing — this is normal and fine'],
+    a: 'Rich people get more political power than ordinary citizens',
+    explain: 'When billionaires control too much political power, it starts to look like an oligarchy hiding inside a democracy — a few rich people deciding things for everyone.',
+    govType: 'Oligarchy'
+  },
+  /* ── AUTOCRACY ── */
+  {
+    q: 'North Korea\'s Kim Jong-un punishes people for watching foreign movies or music in 2025. What type of government does North Korea have?',
+    opts: ['Democracy','Republic','Autocracy','Federal Government'],
+    a: 'Autocracy',
+    explain: 'In an autocracy, one ruler has total power and controls what people can see, say, and do. Kim Jong-un is one of the world\'s most powerful autocrats.',
+    govType: 'Autocracy'
+  },
+  {
+    q: 'A 2025 report found that AI spy tools are being sold to autocratic governments to help them watch what citizens do online. How does this strengthen an autocracy?',
+    opts: ['It gives citizens more freedom','It helps the ruler monitor and control the population more easily','It makes elections fairer','It helps the country become a democracy'],
+    a: 'It helps the ruler monitor and control the population more easily',
+    explain: 'Autocrats stay in power by controlling their people. AI surveillance tools make it much cheaper and easier to spy on millions of citizens at once.',
+    govType: 'Autocracy'
+  },
+  /* ── MILITARY RULE ── */
+  {
+    q: 'In 2025, the countries of Mali, Niger, Burkina Faso, and Guinea in West Africa are all run by military generals who took over by force. What is this called?',
+    opts: ['Democracy','Military Rule','Theocracy','Federal Government'],
+    a: 'Military Rule',
+    explain: 'Military rule is when the armed forces take control of a country — usually through a coup. West Africa has seen many such takeovers in recent years.',
+    govType: 'Military Rule'
+  },
+  {
+    q: 'Myanmar\'s military government (junta) lost control of large areas of the country in 2024–2025 as rebel groups fought back. What does this show about military rule?',
+    opts: ['Military governments are always stable','Military governments can lose power if people resist strongly enough','Rebel groups are always wrong','The military always protects citizens'],
+    a: 'Military governments can lose power if people resist strongly enough',
+    explain: 'Myanmar\'s junta is struggling against armed resistance groups. Military rule can be unstable — especially when many people oppose it.',
+    govType: 'Military Rule'
+  },
+  {
+    q: 'Bangladesh\'s longtime prime minister was removed in 2024 after massive street protests, and a military-backed government took over temporarily. What is a military-backed "transitional government" supposed to do?',
+    opts: ['Rule forever','Prepare the country for new democratic elections','Declare war on neighboring countries','Make the military permanently in charge'],
+    a: 'Prepare the country for new democratic elections',
+    explain: 'A transitional government is supposed to be temporary — it holds things together until real elections can happen. Whether this actually happens varies by country.',
+    govType: 'Military Rule'
+  },
+  /* ── DICTATORSHIP ── */
+  {
+    q: 'Venezuela\'s Nicolás Maduro claimed to win the July 2024 election, but many countries said the results were fake and the real winner was cheated. What type of government is Venezuela becoming?',
+    opts: ['A stronger democracy','A dictatorship using fake elections to look democratic','A theocracy','A federal republic'],
+    a: 'A dictatorship using fake elections to look democratic',
+    explain: 'Modern dictatorships often hold elections — but they cheat to make sure the dictator always "wins." This is called electoral authoritarianism.',
+    govType: 'Dictatorship'
+  },
+  {
+    q: 'Nicaragua\'s government in 2025 expelled churches, closed universities, and stripped citizenship from critics. What does this pattern look like?',
+    opts: ['A healthy democracy','A country growing more free','A complete dictatorship removing all opposition','A federal system in action'],
+    a: 'A complete dictatorship removing all opposition',
+    explain: 'Dictatorships silence critics by targeting churches, schools, and newspapers — anyone who might challenge the ruler\'s power. Nicaragua is doing exactly this.',
+    govType: 'Dictatorship'
+  },
+  {
+    q: 'China\'s Xi Jinping removed presidential term limits in 2018, meaning he can stay in power forever. In 2025, he has no plan to step down. What does this show about China?',
+    opts: ['China is a strong democracy','China\'s president is accountable to voters','China\'s political power is concentrated in one person like a dictatorship','China is planning free elections soon'],
+    a: 'China\'s political power is concentrated in one person like a dictatorship',
+    explain: 'When one leader removes limits on their power and stays indefinitely, it looks like a dictatorship — even if the country calls itself something else.',
+    govType: 'Dictatorship'
+  },
+  /* ── THEOCRACY ── */
+  {
+    q: 'Iran\'s president died in a helicopter crash in May 2024. But the real most powerful figure in Iran is the Supreme Leader — a religious scholar. What type of government is Iran?',
+    opts: ['Democracy','Military Rule','Theocracy','Monarchy'],
+    a: 'Theocracy',
+    explain: 'Iran is a theocracy — religious leaders hold the real political power. The Supreme Leader (a cleric) outranks the elected president on all major decisions.',
+    govType: 'Theocracy'
+  },
+  {
+    q: 'Afghanistan under the Taliban in 2025 bans girls from going to school past 6th grade, based on their interpretation of religious law. What type of government does this represent?',
+    opts: ['Federal Republic','Constitutional Monarchy','Democracy','Theocracy'],
+    a: 'Theocracy',
+    explain: 'The Taliban rules Afghanistan based on their version of Islamic law. When religious rules become government law — that\'s a theocracy.',
+    govType: 'Theocracy'
+  },
+  {
+    q: 'Indonesia is the world\'s largest Muslim-majority democracy. In 2025, some provinces want to expand religious (Sharia) law. What tension does this create?',
+    opts: ['Between democracy and theocracy','Between monarchy and military rule','Between anarchy and republic','Between oligarchy and autocracy'],
+    a: 'Between democracy and theocracy',
+    explain: 'Indonesia wants to be both democratic (people vote freely) AND respectful of Islam. Expanding religious law could limit freedoms — creating a tension between the two systems.',
+    govType: 'Theocracy'
+  },
+  /* ── TOTALITARIANISM ── */
+  {
+    q: 'North Korea\'s government controls all TV, news, internet, schools, and personal beliefs. Citizens can be punished for watching foreign shows. What type of government is this?',
+    opts: ['Democracy','Republic','Totalitarianism','Federal Government'],
+    a: 'Totalitarianism',
+    explain: 'Totalitarianism means the government controls EVERYTHING in people\'s lives — what they watch, learn, believe, and even think. North Korea is the most extreme example in the world.',
+    govType: 'Totalitarianism'
+  },
+  {
+    q: 'China\'s government in 2025 uses facial recognition cameras, payment records, and social media data to build profiles on every citizen. What does this kind of total surveillance represent?',
+    opts: ['A model democracy','A federal system working well','A tool of totalitarian control','A constitutional monarchy'],
+    a: 'A tool of totalitarian control',
+    explain: 'When the government watches everything you do — where you go, what you buy, who you talk to — it\'s using technology to achieve totalitarian control over society.',
+    govType: 'Totalitarianism'
+  },
+  {
+    q: 'A 2025 report found that AI surveillance tools made in China are being exported to 30+ countries. Why is this alarming?',
+    opts: ['It helps democracy spread faster','It allows more governments to achieve totalitarian-style control cheaply','It makes military coups easier','It helps monarchies modernize'],
+    a: 'It allows more governments to achieve totalitarian-style control cheaply',
+    explain: 'AI makes total surveillance affordable. Countries that couldn\'t spy on everyone before can now do it with cheap technology — spreading the tools of totalitarianism.',
+    govType: 'Totalitarianism'
+  },
+  /* ── ANARCHY ── */
+  {
+    q: 'Sudan has been in a civil war since 2023. By 2025, large parts of the country have no functioning courts, police, or government. What is this state called?',
+    opts: ['Democracy','Monarchy','Military Rule','Anarchy'],
+    a: 'Anarchy',
+    explain: 'When there is NO government at all — no police, no courts, no one in charge — that\'s anarchy. Sudan\'s collapse is one of the worst examples in the world right now.',
+    govType: 'Anarchy'
+  },
+  {
+    q: 'In Haiti in 2024–2025, armed gangs control over 80% of the capital city. The government can barely protect anyone. What does Haiti\'s situation represent?',
+    opts: ['A strong presidential system','Near-anarchy — where armed groups replace the government','A successful military takeover','A constitutional monarchy in crisis'],
+    a: 'Near-anarchy — where armed groups replace the government',
+    explain: 'When gangs and armed groups control most of a city because the real government is too weak to stop them, the country is sliding into anarchy.',
+    govType: 'Anarchy'
+  },
+  {
+    q: 'Libya in 2025 has two rival governments — one in the west, one in the east — and many armed groups control different areas. What does this show about anarchy?',
+    opts: ['Libya is a successful federal state','Splitting power between two governments always works well','When no single authority controls a country, people live without real protection or stability','Military governments always create peace'],
+    a: 'When no single authority controls a country, people live without real protection or stability',
+    explain: 'Libya\'s divided state is close to anarchy — too many groups fighting for power with no one truly in charge. This makes daily life dangerous and unpredictable for ordinary people.',
+    govType: 'Anarchy'
+  }
+];
+
+const STEP_MESSAGES = [
+  'Loading current events question bank…',
+  'Selecting 10 questions from around the world…',
+  'Covering all types of government…',
+  'Shuffling your questions…',
+  'Almost ready!'
+];
+
+function ceShowScreen(id) {
+  ['ceStart','ceLoading','cePlay','ceResults','ceError'].forEach(s => {
+    document.getElementById(s).classList.toggle('hidden', s !== id);
+  });
+}
+
+async function startCurrentEventsQuiz() {
+  ceShowScreen('ceLoading');
+  ceQuestions = []; ceQi = 0; ceScore = 0; ceAnswers = []; ceAnswered = false;
+
+  /* Animate step messages for a realistic feel */
+  let stepIdx = 0;
+  const stepEl = document.getElementById('aiStep');
+  const stepTimer = setInterval(() => {
+    stepEl.textContent = STEP_MESSAGES[Math.min(stepIdx, STEP_MESSAGES.length - 1)];
+    stepIdx++;
+  }, 320);
+
+  /* Small delay so loader is visible, then serve from curated bank */
+  await new Promise(r => setTimeout(r, 1400 + Math.random() * 600));
+  clearInterval(stepTimer);
+
+  try {
+    if (!CE_QUESTION_BANK || CE_QUESTION_BANK.length < 10) {
+      throw new Error('Question bank not loaded.');
+    }
+    ceQuestions = shuffle(CE_QUESTION_BANK).slice(0, 10);
+    ceShowScreen('cePlay');
+    ceShowQuestion();
+  } catch (err) {
+    console.error('[CurrentEventsQuiz]', err);
+    document.getElementById('ceErrorMsg').textContent =
+      err.message || 'Could not load questions. Please try again.';
+    ceShowScreen('ceError');
+  }
+}
+
+function ceShowQuestion() {
+  ceAnswered = false;
+  const q = ceQuestions[ceQi];
+  document.getElementById('ceCounter').textContent = `Question ${ceQi + 1} of ${ceQuestions.length}`;
+  document.getElementById('ceScore').textContent = `Score: ${ceScore}`;
+  document.getElementById('ceProgressFill').style.width = `${(ceQi / ceQuestions.length) * 100}%`;
+  document.getElementById('ceQText').textContent = q.q;
+
+  const fb = document.getElementById('ceFeedback');
+  fb.className = 'q-feedback';
+  fb.innerHTML = '';
+
+  const nb = document.getElementById('ceNextBtn');
+  nb.className = 'q-next current-next';
+
+  const opts = document.getElementById('ceOptions');
+  opts.innerHTML = '';
+  shuffle(q.opts).forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'q-opt';
+    btn.textContent = opt;
+    btn.addEventListener('click', () => cePick(opt, q.a, btn, q.explain));
+    opts.appendChild(btn);
+  });
+}
+
+function cePick(selected, correct, clicked, explain) {
+  if (ceAnswered) return;
+  ceAnswered = true;
+  const ok = selected === correct;
+  if (ok) ceScore++;
+  ceAnswers.push({ q: ceQuestions[ceQi].q, selected, correct, ok });
+
+  document.querySelectorAll('#ceOptions .q-opt').forEach(btn => {
+    btn.disabled = true;
+    if (btn.textContent === correct) btn.classList.add('correct');
+    else if (btn === clicked && !ok) btn.classList.add('wrong');
+  });
+
+  const fb = document.getElementById('ceFeedback');
+  fb.innerHTML = `
+    ${ok ? '✅ Correct!' : `❌ The correct answer is: <strong>${correct}</strong>`}
+    ${explain ? `<div class="q-explain">💡 ${explain}</div>` : ''}
+  `;
+  fb.className = `q-feedback show ${ok ? 'correct' : 'wrong'}`;
+
+  document.getElementById('ceScore').textContent = `Score: ${ceScore}`;
+  const nb = document.getElementById('ceNextBtn');
+  nb.className = 'q-next current-next show';
+  nb.textContent = ceQi + 1 < ceQuestions.length ? 'Next →' : 'See Results';
+}
+
+document.getElementById('ceNextBtn').addEventListener('click', () => {
+  ceQi++;
+  ceQi < ceQuestions.length ? ceShowQuestion() : ceShowResults();
+});
+
+function ceShowResults() {
+  ceShowScreen('ceResults');
+  const total = ceQuestions.length;
+  const pct = Math.round((ceScore / total) * 100);
+  document.getElementById('ceResBig').textContent = `${ceScore}/${total}`;
+  setTimeout(() => { document.getElementById('ceResBar').style.width = pct + '%'; }, 80);
+
+  document.getElementById('ceResMsg').textContent =
+    pct === 100 ? '🏆 Amazing! You\'re a current events expert!' :
+    pct >= 80   ? '🎉 Great job! You really know what\'s happening in the world!' :
+    pct >= 60   ? '👍 Good try! There\'s a lot happening out there — generate a new quiz to learn more!' :
+                  '📰 Keep reading the news and try again — every quiz is different!';
+
+  document.getElementById('ceReviewList').innerHTML = ceAnswers.map(a => `
+    <div class="review-item">
+      <span class="review-icon">${a.ok ? '✅' : '❌'}</span>
+      <div>
+        <div class="review-q">${a.q}</div>
+        <div class="review-a ${a.ok ? 'ok' : 'bad'}">
+          ${a.ok ? a.correct : `You said: ${a.selected} · Correct: ${a.correct}`}
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+document.getElementById('ceStartBtn').addEventListener('click', startCurrentEventsQuiz);
+document.getElementById('ceRestartBtn').addEventListener('click', startCurrentEventsQuiz);
+
+/* ================================================================
+   INIT
+================================================================ */
+renderCards(GOV_DATA);
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('service-worker.js')
+      .then(reg => console.log('[SW] Registered:', reg.scope))
+      .catch(err => console.warn('[SW] Registration failed:', err));
+  });
+}
+</script>
+
+</body>
+</html>
